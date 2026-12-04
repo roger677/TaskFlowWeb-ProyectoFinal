@@ -1,0 +1,281 @@
+﻿@model List<TaskFlowWeb.Models.Tarea>
+@{
+    ViewData["Title"] = "Panel de Tareas - TaskFlow Web";
+    Layout = null;
+
+    int total = Convert.ToInt32(ViewBag.Total ?? 0);
+    int completadas = Convert.ToInt32(ViewBag.Completadas ?? 0);
+    int porcentaje = total > 0 ? (int)Math.Round(completadas * 100.0 / total) : 0;
+
+    string usuario = (ViewBag.Usuario as string) ?? "Usuario";
+    string inicial = usuario.Length > 0 ? usuario.Substring(0, 1).ToUpper() : "U";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/tareas.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-glass px-3 px-md-4 py-3 mb-4">
+        <div class="container">
+            <span class="navbar-brand d-flex align-items-center gap-2 mb-0 text-white fw-bold">
+                <span class="brand-icon"><i class="bi bi-check2-square"></i></span>
+                <span>TaskFlow Web</span>
+            </span>
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <span class="user-pill">
+                    <span class="user-avatar">@inicial</span>
+                    <span class="d-none d-sm-inline">@usuario</span>
+                </span>
+                <a id="btn-logout" asp-controller="Account" asp-action="Logout" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="bi bi-box-arrow-right me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+
+        <!-- HERO -->
+        <div class="hero d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h1 class="mb-1">Panel de tareas</h1>
+                <p class="mb-0">Organiza tu flujo de trabajo con estilo.</p>
+            </div>
+            <div class="progress-wrap">
+                <div class="d-flex justify-content-between small fw-semibold mb-2">
+                    <span><i class="bi bi-trophy-fill me-1 text-warning"></i>Progreso general</span>
+                    <span>@porcentaje%</span>
+                </div>
+                <div class="progress progress-slim">
+                    <div class="progress-bar" role="progressbar" style="width: @(porcentaje)%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALERTA -->
+        @if (TempData["Mensaje"] != null)
+        {
+            <div id="alerta-exito" class="alert alert-success alert-dismissible fade show rounded-4 shadow d-flex align-items-center">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div>@TempData["Mensaje"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- ESTADISTICAS -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card stat-delay-1 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-label mb-2">Total tareas</div>
+                            <div id="contador-total" class="stat-number text-primary">@ViewBag.Total</div>
+                        </div>
+                        <span class="stat-icon ic-blue"><i class="bi bi-list-task"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card stat-delay-2 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-label mb-2">Pendientes</div>
+                            <div id="contador-pendientes" class="stat-number num-amber">@ViewBag.Pendientes</div>
+                        </div>
+                        <span class="stat-icon ic-amber"><i class="bi bi-hourglass-split"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card stat-delay-3 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-label mb-2">En progreso</div>
+                            <div id="contador-progreso" class="stat-number num-cyan">@ViewBag.EnProgreso</div>
+                        </div>
+                        <span class="stat-icon ic-cyan"><i class="bi bi-arrow-repeat"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card stat-delay-4 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="stat-label mb-2">Completadas</div>
+                            <div id="contador-completadas" class="stat-number num-green">@ViewBag.Completadas</div>
+                        </div>
+                        <span class="stat-icon ic-green"><i class="bi bi-check2-circle"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTROS + BOTON -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+            <div class="filter-group" role="group">
+                <a asp-action="Index" asp-route-filtro="Todas" class="btn btn-sm @(ViewBag.FiltroActual == "Todas" ? "activo-todas" : "")"><i class="bi bi-grid me-1"></i>Todas</a>
+                <a asp-action="Index" asp-route-filtro="Pendiente" class="btn btn-sm @(ViewBag.FiltroActual == "Pendiente" ? "activo-pendiente" : "")"><i class="bi bi-hourglass-split me-1"></i>Pendiente</a>
+                <a asp-action="Index" asp-route-filtro="En Progreso" class="btn btn-sm @(ViewBag.FiltroActual == "En Progreso" ? "activo-progreso" : "")"><i class="bi bi-arrow-repeat me-1"></i>En Progreso</a>
+                <a asp-action="Index" asp-route-filtro="Completada" class="btn btn-sm @(ViewBag.FiltroActual == "Completada" ? "activo-completada" : "")"><i class="bi bi-check2-circle me-1"></i>Completada</a>
+            </div>
+            <button id="btn-nueva-tarea" type="button" class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#modalCrear">
+                <i class="bi bi-plus-lg me-1"></i> Nueva Tarea
+            </button>
+        </div>
+
+        <!-- LISTADO -->
+        <div class="main-card">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="text-center py-5 px-3">
+                    <div class="empty-icon mb-3"><i class="bi bi-clipboard2-check"></i></div>
+                    <h5 class="fw-bold mb-1">Todo despejado por aquí</h5>
+                    <p class="text-muted mb-4">No hay tareas en esta vista. ¡Crea una nueva para comenzar!</p>
+                    <button type="button" class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#modalCrear">
+                        <i class="bi bi-plus-lg me-1"></i> Crear mi primera tarea
+                    </button>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table id="tabla-tareas" class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Tarea</th>
+                                <th>Prioridad</th>
+                                <th>Fecha límite</th>
+                                <th>Estado</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                var clasePrioridad = item.Prioridad == "Alta" ? "prio-alta" : (item.Prioridad == "Media" ? "prio-media" : "prio-baja");
+                                var claseEstado = item.Estado == "Completada" ? "estado-completada" : (item.Estado == "En Progreso" ? "estado-progreso" : "estado-pendiente");
+                                var estaCompletada = item.Estado == "Completada";
+                                var estaVencida = !estaCompletada && item.FechaLimite.Date < DateTime.Today;
+                                var claseTitulo = estaCompletada ? "tarea-titulo hecha" : "tarea-titulo";
+                                var claseFecha = estaVencida ? "fecha vencida" : "fecha";
+
+                                <tr>
+                                    <td>
+                                        <div class="@claseTitulo">@item.Titulo</div>
+                                        @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                                        {
+                                            <div class="tarea-desc" title="@item.Descripcion">@item.Descripcion</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="prio @clasePrioridad"><i class="bi bi-circle-fill"></i>@item.Prioridad</span>
+                                    </td>
+                                    <td>
+                                        <span class="@claseFecha">
+                                            <i class="bi bi-calendar-event me-1"></i>@item.FechaLimite.ToString("dd/MM/yyyy")
+                                        </span>
+                                        @if (estaVencida)
+                                        {
+                                            <span class="tag-vencida">Vencida</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <form method="post" asp-action="CambiarEstado" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <select name="estado" class="form-select form-select-sm estado-select @claseEstado" onchange="this.form.submit()">
+                                                <option value="Pendiente" selected="@(item.Estado == "Pendiente")">Pendiente</option>
+                                                <option value="En Progreso" selected="@(item.Estado == "En Progreso")">En Progreso</option>
+                                                <option value="Completada" selected="@(item.Estado == "Completada")">Completada</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td class="text-end">
+                                        <form method="post" asp-action="Eliminar" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar esta tarea?');">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn-icon" title="Eliminar">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <p class="text-center text-white-50 small mt-4 mb-0">TaskFlow Web &copy; @DateTime.Now.Year</p>
+    </div>
+
+    <!-- MODAL CREAR -->
+    <div class="modal fade" id="modalCrear" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="post" asp-action="Crear">
+                    <div class="modal-header border-0 pb-0 px-4 pt-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="modal-icon"><i class="bi bi-plus-lg"></i></span>
+                            <div>
+                                <h5 class="modal-title fw-bold mb-0">Nueva tarea</h5>
+                                <small class="text-muted">Completa los datos para agregarla</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body px-4 pt-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Título</label>
+                            <input type="text" id="titulo" name="Titulo" class="form-control" placeholder="Ej: Preparar presentación" required maxlength="100" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Descripción</label>
+                            <textarea name="Descripcion" class="form-control" rows="3" placeholder="Detalles de la tarea (opcional)"></textarea>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label class="form-label fw-medium text-secondary small">Prioridad</label>
+                                <select name="Prioridad" class="form-select">
+                                    <option value="Alta">Alta</option>
+                                    <option value="Media" selected>Media</option>
+                                    <option value="Baja">Baja</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-medium text-secondary small">Fecha límite</label>
+                                <input type="date" id="fechaLimite" name="FechaLimite" class="form-control" required />
+                            </div>
+                        </div>
+                        <input type="hidden" name="Estado" value="Pendiente" />
+                    </div>
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-light rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-gradient"><i class="bi bi-check2 me-1"></i> Guardar tarea</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var f = document.getElementById('fechaLimite');
+        if (f) { f.min = new Date().toISOString().split('T')[0]; }
+
+        var modal = document.getElementById('modalCrear');
+        if (modal) {
+            modal.addEventListener('shown.bs.modal', function () {
+                document.getElementById('titulo').focus();
+            });
+        }
+    </script>
+</body>
+</html>

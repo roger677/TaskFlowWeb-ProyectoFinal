@@ -1,0 +1,325 @@
+﻿:root {
+    --blue: #2563eb;
+    --indigo: #4f46e5;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+}
+
+* { box - sizing: border - box; }
+
+body {
+    font-family: 'Inter', sans - serif;
+background: linear - gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
+    background - attachment: fixed;
+min - height: 100vh;
+color: var(--ink);
+}
+
+
+.navbar - glass {
+background: rgba(255, 255, 255, 0.08);
+    backdrop - filter: blur(14px);
+    -webkit - backdrop - filter: blur(14px);
+    border - bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.brand - icon {
+width: 42px;
+height: 42px;
+background: linear - gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    border - radius: 0.8rem;
+display: inline - flex;
+    align - items: center;
+    justify - content: center;
+    font - size: 1.25rem;
+    box - shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+}
+.user - pill {
+background: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.18);
+    border - radius: 999px;
+padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+color: white;
+display: inline - flex;
+    align - items: center;
+gap: 0.55rem;
+    font - size: 0.875rem;
+}
+.user - avatar {
+width: 28px;
+height: 28px;
+    border - radius: 50 %;
+background: linear - gradient(135deg, #60a5fa, #818cf8);
+    display: inline - flex;
+    align - items: center;
+    justify - content: center;
+    font - weight: 700;
+    font - size: 0.8rem;
+}
+
+
+.hero { color: white; }
+.hero h1 { font-weight: 800; letter-spacing: -0.02em; }
+.hero p { color: rgba(255, 255, 255, 0.75); }
+.progress - wrap {
+background: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.18);
+    border - radius: 1rem;
+padding: 0.9rem 1.1rem;
+    min - width: 240px;
+color: white;
+}
+.progress - slim {
+height: 8px;
+background: rgba(255, 255, 255, 0.2);
+    border - radius: 999px;
+}
+.progress - slim.progress - bar {
+background: linear - gradient(90deg, #34d399, #10b981);
+    border - radius: 999px;
+}
+
+
+.stat - card {
+background: rgba(255, 255, 255, 0.96);
+    border - radius: 1.1rem;
+border: 1px solid rgba(255, 255, 255, 0.6);
+    box - shadow: 0 15px 35px - 10px rgba(0, 0, 0, 0.3);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+animation: subir 0.5s ease both;
+}
+.stat - card:hover {
+    transform: translateY(-4px);
+box - shadow: 0 22px 45px -10px rgba(0, 0, 0, 0.4);
+}
+.stat - icon {
+width: 46px;
+height: 46px;
+    border - radius: 0.9rem;
+display: inline - flex;
+    align - items: center;
+    justify - content: center;
+    font - size: 1.3rem;
+}
+.ic - blue  {
+background: #dbeafe; color: #2563eb; }
+.ic - amber {
+    background: #fef3c7; color: #d97706; }
+.ic - cyan  {
+        background: #cffafe; color: #0891b2; }
+.ic - green {
+            background: #d1fae5; color: #059669; }
+.stat - number { font - size: 2rem; font - weight: 800; line - height: 1; }
+.stat - label  { color: var(--muted); font - size: 0.8rem; font - weight: 600; }
+.num - amber {
+                color: #d97706; }
+.num - cyan  {
+                    color: #0891b2; }
+.num - green {
+                        color: #059669; }
+
+
+.filter - group {
+                            background: rgba(255, 255, 255, 0.96);
+                            padding: 0.35rem;
+                                border - radius: 0.9rem;
+                                box - shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+                            display: inline - flex;
+                            gap: 0.25rem;
+                                flex - wrap: wrap;
+                            }
+.filter - group.btn {
+                                border - radius: 0.65rem;
+                                font - weight: 600;
+                                font - size: 0.85rem;
+                            border: none;
+                            color: var(--muted);
+                            }
+.filter - group.btn:hover {
+                            background: #f1f5f9; color: var(--ink); }
+.filter - group.btn.activo - todas      { background: var(--ink); color: white; }
+.filter - group.btn.activo - pendiente  {
+                                background: #f59e0b; color: white; }
+.filter - group.btn.activo - progreso   {
+                                    background: #06b6d4; color: white; }
+.filter - group.btn.activo - completada {
+                                        background: #10b981; color: white; }
+
+.btn - gradient {
+                                            background: linear - gradient(135deg, #2563eb, #4f46e5);
+    border: none;
+                                                border - radius: 0.75rem;
+                                            padding: 0.7rem 1.3rem;
+                                                font - weight: 700;
+                                            color: white;
+                                                box - shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+                                            transition: transform 0.15s ease, box-shadow 0.15s ease;
+                                            }
+.btn - gradient:hover {
+                                            transform: translateY(-2px);
+                                                box - shadow: 0 14px 28px rgba(37, 99, 235, 0.55);
+                                            color: white;
+                                            }
+
+
+.main - card {
+                                            background: rgba(255, 255, 255, 0.97);
+                                                border - radius: 1.25rem;
+                                                box - shadow: 0 25px 50px - 12px rgba(0, 0, 0, 0.45);
+                                            overflow: hidden;
+                                            animation: subir 0.6s ease both;
+                                            }
+.table { margin - bottom: 0; }
+.table thead th {
+                                            background: #f8fafc;
+    color: var(--muted);
+                                                font - size: 0.72rem;
+                                                font - weight: 700;
+                                                text - transform: uppercase;
+                                                letter - spacing: 0.06em;
+                                                border - bottom: 1px solid var(--line);
+                                            padding: 1rem 1.25rem;
+                                                white - space: nowrap;
+                                            }
+.table tbody td {
+                                            padding: 1rem 1.25rem;
+                                                border - bottom: 1px solid #f1f5f9;
+    vertical - align: middle;
+                                            }
+.table tbody tr { transition: background 0.15s ease; }
+.table tbody tr: hover {
+                                            background: #f8fafc; }
+.table tbody tr:last - child td { border - bottom: none; }
+
+.tarea - titulo { font - weight: 700; }
+.tarea - titulo.hecha {
+                                                    text - decoration: line - through; color: #94a3b8; }
+.tarea - desc {
+                                                    color: var(--muted);
+                                                        font - size: 0.8rem;
+                                                        max - width: 340px;
+                                                    overflow: hidden;
+                                                        text - overflow: ellipsis;
+                                                        white - space: nowrap;
+                                                    }
+
+.prio {
+                                                    display: inline - flex;
+                                                        align - items: center;
+                                                    gap: 0.4rem;
+                                                    padding: 0.35rem 0.8rem;
+                                                        border - radius: 999px;
+                                                        font - size: 0.78rem;
+                                                        font - weight: 700;
+                                                    }
+.prio i { font - size: 0.55rem; }
+.prio - alta  {
+                                                    background: #fee2e2; color: #dc2626; }
+.prio - media {
+                                                        background: #fef3c7; color: #b45309; }
+.prio - baja  {
+                                                            background: #e2e8f0; color: #475569; }
+
+.fecha { font - size: 0.85rem; color: var(--muted); font - weight: 500; white - space: nowrap; }
+.fecha.vencida {
+                                                                color: #dc2626; font-weight: 700; }
+.tag - vencida {
+                                                                    background: #fee2e2;
+    color: #dc2626;
+    font - size: 0.65rem;
+                                                                        font - weight: 800;
+                                                                    padding: 0.15rem 0.5rem;
+                                                                        border - radius: 999px;
+                                                                        margin - left: 0.35rem;
+                                                                        text - transform: uppercase;
+                                                                    }
+
+.estado - select {
+                                                                        border - radius: 999px;
+                                                                        font - size: 0.8rem;
+                                                                        font - weight: 700;
+                                                                    padding: 0.4rem 2rem 0.4rem 0.9rem;
+                                                                    border: none;
+                                                                    cursor: pointer;
+                                                                    width: auto;
+                                                                    display: inline - block;
+                                                                    }
+.estado - pendiente  {
+                                                                        background - color: #fef3c7; color: #b45309; }
+.estado - progreso   {
+                                                                            background - color: #cffafe; color: #0e7490; }
+.estado - completada {
+                                                                                background - color: #d1fae5; color: #047857; }
+
+.btn - icon {
+                                                                                width: 36px;
+                                                                                height: 36px;
+                                                                                    border - radius: 0.65rem;
+                                                                                border: none;
+                                                                                background: #f1f5f9;
+    color: var(--muted);
+                                                                                display: inline - flex;
+                                                                                    align - items: center;
+                                                                                    justify - content: center;
+                                                                                transition: all 0.15s ease;
+                                                                                }
+.btn - icon:hover {
+                                                                                background: #fee2e2; color: #dc2626; transform: scale(1.08); }
+
+
+.empty - icon {
+                                                                                    width: 90px;
+                                                                                    height: 90px;
+                                                                                        border - radius: 50 %;
+                                                                                    background: linear - gradient(135deg, #dbeafe, #e0e7ff);
+    color: var(--blue);
+                                                                                    display: inline - flex;
+                                                                                        align - items: center;
+                                                                                        justify - content: center;
+                                                                                        font - size: 2.6rem;
+                                                                                    }
+
+
+.form - control, .form - select {
+                                                                                        border - radius: 0.65rem;
+                                                                                    padding: 0.7rem 1rem;
+                                                                                    border: 1px solid #cbd5e1;
+}
+.form - control:focus, .form - select:focus {
+                                                                                        border - color: var(--blue);
+                                                                                        box - shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+                                                                                    }
+.modal - content {
+                                                                                    border: none;
+                                                                                        border - radius: 1.25rem;
+                                                                                        box - shadow: 0 25px 50px - 12px rgba(15, 23, 42, 0.5);
+                                                                                    }
+.modal - icon {
+                                                                                    width: 46px;
+                                                                                    height: 46px;
+                                                                                    background: linear - gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+                                                                                        border - radius: 0.9rem;
+                                                                                    display: inline - flex;
+                                                                                        align - items: center;
+                                                                                        justify - content: center;
+                                                                                        font - size: 1.3rem;
+                                                                                        box - shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+                                                                                    }
+.alert { border: none; }
+
+                                                                                    
+                                                                                    @keyframes subir {
+                                                                                        from { opacity: 0; transform: translateY(14px); }
+                                                                                        to   { opacity: 1; transform: translateY(0); }
+                                                                                    }
+.stat - delay - 1 { animation - delay: 0.05s; }
+.stat - delay - 2 { animation - delay: 0.12s; }
+.stat - delay - 3 { animation - delay: 0.19s; }
+.stat - delay - 4 { animation - delay: 0.26s; }
+
+                                                                                    @media(max - width: 768px) {
+    .tarea - desc { max - width: 180px; }
+    .progress - wrap { width: 100 %; }
+                                                                                    }

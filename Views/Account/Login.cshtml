@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Iniciar Sesión - TaskFlow Web";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 1.25rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+        }
+
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            border-radius: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .form-control {
+            border-radius: 0.65rem;
+            padding: 0.7rem 1rem;
+            border: 1px solid #cbd5e1;
+        }
+
+            .form-control:focus {
+                border-color: #2563eb;
+                box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border: none;
+            border-radius: 0.65rem;
+            padding: 0.75rem;
+            font-weight: 600;
+            color: white;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+            .btn-gradient:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+                color: white;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div class="brand-icon mb-3">
+                <i class="bi bi-check2-square"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">TaskFlow Web</h3>
+            <p class="text-muted small">Organiza tu flujo de trabajo con estilo</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div id="alerta-error" class="alert alert-danger d-flex align-items-center py-2 rounded-3 small">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <div>@ViewBag.Error</div>
+            </div>
+        }
+
+        <form method="post" asp-controller="Account" asp-action="Login">
+            <div class="mb-3">
+                <label class="form-label fw-medium text-secondary small">Correo electrónico</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                    <input type="email" id="correo" name="correo" class="form-control border-start-0" placeholder="roger@itla.edu.do" required />
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-medium text-secondary small">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                    <input type="password" id="password" name="password" class="form-control border-start-0" placeholder="••••••" required />
+                </div>
+            </div>
+            <button type="submit" id="btn-login" class="btn btn-gradient w-100">
+                Iniciar Sesión <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top text-center">
+            <span class="badge bg-light text-secondary border fw-normal px-3 py-2">
+                <i class="bi bi-info-circle me-1 text-primary"></i> Demo: roger@itla.edu.do / 123456
+            </span>
+        </div>
+    </div>
+</body>
+</html>
